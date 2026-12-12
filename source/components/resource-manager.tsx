@@ -314,6 +314,8 @@ export function ResourceManager({ adapter, onExit, actions = [], onBusyChange, h
       return;
     }
     if (view === "detail") {
+      // Only the main detail section scrolls here. The prompt section (detailLines) is scrolled
+      // by the busy branch above, so arrows and Page Up/Down both move the same section in each mode.
       if (key.escape || input === "b") back();
       else if (key.upArrow) scroll.current?.scrollBy(1);
       else if (key.downArrow) scroll.current?.scrollBy(-1);
